@@ -1,12 +1,10 @@
-/* boxoffice.css : 박스오피스(boxoffice.html) 전용 모양입니다.
-   지금은 수수한 기본 모양입니다. 내 사이트의 카드 디자인에 맞춰 바꿔 쓰세요. */
+/* boxoffice.css : 박스오피스(boxoffice.html) 전용 스타일 / 방준태(juntaebang882) */
 
 .bo-note {
   margin: 0 0 12px;
   color: var(--muted);
 }
 
-/* 순위 목록: 한 줄에 순위, 표지, 글. 좁은 화면에서도 가로 스크롤 없음 */
 .boxoffice {
   display: grid;
   gap: 10px;
@@ -32,7 +30,6 @@
   text-align: center;
 }
 
-/* 표지 칸: 지금은 대체 표지, 영화 포스터 매칭을 하면 <img class="poster">가 들어감 */
 .bo-poster {
   flex: 0 0 64px;
   overflow: hidden;
@@ -45,7 +42,7 @@
 
 .bo-info {
   flex: 1;
-  min-width: 0;          /* 긴 영화 제목이 줄을 바꾸게 */
+  min-width: 0;
 }
 
 .bo-info h2 {
