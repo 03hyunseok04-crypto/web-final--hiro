@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>대전 모범음식점 지도 찾기 - 방준태</title>
+  <link rel="stylesheet" href="../../common.css">
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+    crossorigin=""
+  >
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main class="plus-main">
+    <section class="plus-hero">
+      <p class="plus-badge">플러스원 · juntaebang882</p>
+      <h1>대전광역시 모범음식점 지도 찾기</h1>
+      <p class="plus-desc">상호명, 메뉴, 구/동 이름으로 검색하면 지도와 목록에서 위치를 바로 확인할 수 있습니다.</p>
+    </section>
+
+    <section class="plus-search-box" aria-label="모범음식점 검색">
+      <form id="place-search-form" class="plus-form">
+        <div class="field-group field-keyword">
+          <label for="place-keyword">검색어(상호·메뉴·지역)</label>
+          <input id="place-keyword" type="search" placeholder="예: 칼국수, 둔산동, 유성구, 한정식..." autocomplete="off">
+        </div>
+
+        <div class="field-group field-district">
+          <label for="place-district">자치구</label>
+          <select id="place-district">
+            <option value="all">대전 전체</option>
+            <option value="동구">동구</option>
+            <option value="중구">중구</option>
+            <option value="서구">서구</option>
+            <option value="유성구">유성구</option>
+            <option value="대덕구">대덕구</option>
+          </select>
+        </div>
+
+        <div class="field-actions">
+          <button type="submit" class="btn-search">검색</button>
+          <button type="button" id="place-reset-btn" class="btn-reset">초기화</button>
+        </div>
+      </form>
+    </section>
+
+    <section id="place-status" aria-live="polite"></section>
+
+    <section class="map-section" aria-label="모범음식점 지도">
+      <div class="map-head">
+        <h2>지도에서 보기</h2>
+        <span id="map-count-badge" class="map-count">표시된 위치 0곳</span>
+      </div>
+      <div id="map" role="region" aria-label="대전 모범음식점 지도"></div>
+      <p class="map-tip">목록 카드를 누르면 지도에서 해당 음식점 위치로 이동해 말풍선이 열립니다.</p>
+    </section>
+
+    <section id="result" class="place-grid" aria-label="검색 결과 목록"></section>
+  </main>
+
+  <footer id="site-footer">
+    <p>자료 출처: 대전광역시 문화관광(모범음식점) OpenAPI(공공데이터포털) · 지도: OpenStreetMap / Leaflet</p>
+  </footer>
+
+  <script src="../../config.js"></script>
+  <script src="keys.js"></script>
+  <script src="../../common.js"></script>
+  <script
+    src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+    crossorigin=""
+  ></script>
+  <script src="app.js"></script>
+</body>
+</html>

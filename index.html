@@ -1,148 +1,46 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>기획서 : 우리 동네 카페 &amp; 스팟 찾기</title>
-  <style>
-    :root { --deep: #1f3a68; --line: #d4dbe6; --head: #e8eef7; --bg: #f4f6fa; }
-    * { box-sizing: border-box; }
-    body { margin: 0; padding: 20px 28px 40px; background: var(--bg); color: #222; font-family: "Pretendard", "Noto Sans KR", "Malgun Gothic", sans-serif; font-size: 17px; line-height: 1.6; word-break: keep-all; overflow-wrap: anywhere; }
-    header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 18px; border-bottom: 3px solid var(--deep); padding-bottom: 8px; margin-bottom: 16px; }
-    header h1 { font-size: 28px; margin: 0; color: var(--deep); }
-    header p { margin: 0; color: #555; overflow-wrap: anywhere; }
-    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 18px; }
-    section { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 12px 18px 14px; min-width: 0; }
-    section.wide { grid-column: 1 / -1; }
-    h2 { font-size: 20px; margin: 0 0 8px; color: var(--deep); }
-    ul { margin: 0; padding-left: 22px; }
-    p { margin: 4px 0; }
-    .tbl { overflow-x: auto; }
-    table { border-collapse: collapse; width: 100%; min-width: 640px; font-size: 16px; }
-    th, td { border: 1px solid #c9d2e0; padding: 6px 8px; text-align: left; vertical-align: top; }
-    th { background: var(--head); white-space: nowrap; }
-    code { font-family: Consolas, "D2Coding", monospace; font-size: 15px; overflow-wrap: anywhere; }
-    figure { margin: 0; }
-    figure + figure { margin-top: 12px; }
-    figcaption { font-size: 15px; color: #555; margin-top: 4px; }
-    .shot { border: 1px solid #b8c2d2; border-radius: 6px; overflow: hidden; background: #fff; }
-    .shot .bar { background: #e9ecf1; padding: 4px 10px; font-family: Consolas, monospace; font-size: 14px; color: #333; overflow-wrap: anywhere; }
-    figure img { display: block; width: 100%; height: auto; min-height: 140px; max-height: 520px; object-fit: contain; background: repeating-linear-gradient(135deg, #fff 0 10px, #eef1f6 10px 20px); }
-    .sk { display: flex; gap: 12px; }
-    .sk figure { flex: 1; min-width: 0; margin-top: 0; }
-    .todo { background: #fff4cc; border: 1px dashed #b38f00; border-radius: 4px; padding: 0 6px; color: #5c4700; }
-    #todo-left { display: none; background: #fff4cc; border: 2px solid #b38f00; border-radius: 8px; padding: 6px 14px; margin-bottom: 14px; color: #5c4700; font-weight: 700; }
-    @media (max-width: 760px) {
-      body { padding: 14px 14px 30px; }
-      .grid { grid-template-columns: 1fr; }
-      .sk { flex-direction: column; }
-    }
-  </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>영화 보드</title>
+  <link rel="stylesheet" href="common.css">
+  <link rel="stylesheet" href="board.css">
 </head>
 <body>
-  <p id="todo-left"></p>
+  <!-- 공용 헤더: common.js가 서비스 이름과 메뉴를 채웁니다(이름은 config.js) -->
+  <header id="site-header"></header>
 
-  <header>
-    <h1>기말 프로젝트 기획서</h1>
-    <p>우리 동네 카페 &amp; 스팟 찾기 / https://juntaebang882.github.io/web-final/plan/</p>
-  </header>
+ <main>
+    <h1>지금 상영 중</h1>
 
-  <div class="grid">
-    <section id="s1">
-      <h2>1. 이름, GitHub 아이디, 사이트 이름</h2>
-      <ul>
-        <li>이름 : 방준태</li>
-        <li>GitHub 아이디 : juntaebang882</li>
-        <li>사이트 이름 : 우리 동네 카페 &amp; 스팟 찾기</li>
-      </ul>
-    </section>
+    <div class="toolbar">
+      <label for="q">검색</label>
+      <input id="q" type="search" placeholder="영화 제목 검색 후 Enter" />
 
-    <section id="s2">
-      <h2>2. 누구를 위한 사이트와 사이트 계획</h2>
-      <p><b>한 줄</b> : 약속 장소나 산책·카페 코스를 빠르게 찾고 찜해 두려는 지역 방문자 및 학생을 위한 사이트</p>
-      <ul>
-        <li>보드 : 스팟 목록 카드, 키워드 검색, 정렬, 찜 저장 및 찜 모두 지우기</li>
-        <li>박스오피스(순위·추천 목록) : 인기/추천 순위 목록과 추가 정보 매칭</li>
-        <li>상세 : 기본 설명과 함께 주소·운영정보·부가항목 등 목록에 없던 정보 2개 이상</li>
-      </ul>
-    </section>
+      <label for="sort">정렬</label>
+      <select id="sort">
+        <option value="rating-desc">평점 내림차순</option>
+        <option value="popular">인기순</option>
+        <option value="title">제목순</option>
+      </select>
 
-    <section id="s3" class="wide">
-      <h2>3. 플러스원 페이지 : 공공데이터 스팟 조회</h2>
-      <p>공공데이터포털 오픈 API 키로 지역 스팟·시설 정보를 조회하고 검색·확인할 수 있는 페이지</p>
-      <div class="tbl">
-        <table>
-          <thead>
-            <tr><th scope="col">API</th><th scope="col">제공기관</th><th scope="col">대표 요청 주소</th><th scope="col">키 이름</th><th scope="col">키 발급 상태</th></tr>
-          </thead>
-          <tbody>
-          <tr>
-            <td>[전국 시티투어 코스와 함께하는 맛집 정보]</td>
-            <td>공공데이터포털([문화 공공데이터광장])</td>
-            <td><code>[https://apis.data.go.kr/d1ac12fc-0bad-446b-af1d-f78ff2400eebserviceKey=KEY]</code></td>
-            <td><code>d1ac12fc-0bad-446b-af1d-f78ff2400eeb</code></td>
-            <td>받음</td>
-          </tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
+      <p><span id="count">0편</span>, 찜 <span id="likeCount">0</span>편</p>
+      <button id="clearLikes" type="button">찜 모두 지우기</button>
+    </div>
 
-    <section id="s4">
-      <h2>4. 주소창 호출 결과</h2>
-      <figure>
-        <div class="shot">
-          <div class="bar">[대표 요청 주소 — 실제 키 자리는 대문자 KEY로 표기]</div>
-          <img src="call.png" alt="주소창 호출 결과">
-        </div>
-        <figcaption>call.png : [응답 결과에서 실제 데이터 항목이 정상 반환되는 모습 요약]</figcaption>
-      </figure>
-      <figure>
-        <img src="console.png" alt="콘솔 fetch 성공 화면">
-        <figcaption>console.png : 카탈로그 밖 API 사용 시 개발자 도구 Console에서 fetch 응답이 오류 없이 출력되는 화면</figcaption>
-      </figure>
-    </section>
+    <section id="board" class="board"></section>
+  </main>
 
-    <section id="s5">
-      <h2>5. 화면 스케치</h2>
-      <div class="sk">
-        <figure>
-          <img src="sketch-board.jpg" alt="보드 화면 스케치">
-          <figcaption>보드 : 상단 검색·정렬·찜 영역과 하단 카드 그리드 배치</figcaption>
-        </figure>
-        <figure>
-          <img src="sketch-plusone.jpg" alt="플러스원 페이지 스케치">
-          <figcaption>플러스원 페이지 : 검색 입력창과 공공데이터 API 조회 결과 목록 배치</figcaption>
-        </figure>
-      </div>
-    </section>
+  <!-- 공용 푸터: common.js가 TMDB 고지를 채웁니다. 이 페이지에 다른 자료를 쓰면 그 출처를 이 안에 한 줄 더 씁니다 -->
+  <footer id="site-footer"></footer>
 
-    <section id="s6">
-      <h2>6. 퍼뜨릴 계획과 받고 싶은 페이지</h2>
-      <ul>
-        <li>누구에게 : 함께 카페·맛집·나들이 장소를 찾는 친구 및 수강생 동료</li>
-        <li>왜 쓸모 : 장소 검색과 찜 목록 관리, 공공데이터 API 기반 조회를 한 사이트에서 확인 가능</li>
-        <li>받고 싶은 페이지 : 날씨·혼잡도 또는 대중교통·주차 정보 조회 페이지</li>
-      </ul>
-    </section>
-
-    <section id="s7">
-      <h2>7. 13~15주차 일정과 위험, 대안</h2>
-      <ul>
-        <li>일정 : 13주차 스타터 세팅·보드·순위 화면 구성 / 14주차 상세·플러스원 API 연동 / 15주차 PR 교환·피드백 반영·발표 준비</li>
-        <li>공공데이터포털 API 호출 제한 또는 응답 형식(XML/JSON) 차이 ⇒ fetchJSON·fetchXML 활용 및 예외 처리</li>
-        <li>동료 페이지 PR 병합 시 경로·스타일 충돌 ⇒ 공용 파일(common.js, common.css) 수정 금지 및 페이지별 CSS 분리</li>
-      </ul>
-    </section>
-  </div>
-
-  <script>
-    const left = document.querySelectorAll(".todo").length;
-    if (left > 0) {
-      const box = document.querySelector("#todo-left");
-      box.textContent = "남은 TODO " + left + "곳 : 노란 점선 상자를 내 내용으로 바꾸세요";
-      box.style.display = "block";
-    }
-  </script>
+  <!-- 순서: 설정 ⇒ 키(keys.js의 키가 비면 샘플 모드) ⇒ 샘플 ⇒ 공용 도구 ⇒ 이 페이지 -->
+  <script src="config.js"></script>
+  <script src="keys.js"></script>
+  <script src="sample.js"></script>
+  <script src="common.js"></script>
+  <script src="board.js"></script>
 </body>
 </html>
+ 
